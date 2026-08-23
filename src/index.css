@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink-950 text-ink-100 font-sans antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  /* Light mode overrides */
+  html.light body {
+    @apply bg-stone-50 text-stone-700;
+  }
+  html.light h1, html.light h2, html.light h3, html.light h4, html.light h5, html.light h6 {
+    @apply text-stone-900;
+  }
+  html.light .text-white {
+    @apply text-stone-900;
+  }
+}
+
+@layer components {
+  .container-lux {
+    @apply max-w-7xl mx-auto px-6 lg:px-8;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gold-500 text-ink-950 font-medium tracking-wide transition-all duration-300 hover:bg-gold-400 hover:shadow-lg hover:shadow-gold-500/30 hover:-translate-y-0.5;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-ink-300/30 text-ink-100 font-medium tracking-wide transition-all duration-300 hover:border-gold-400 hover:text-gold-300 hover:-translate-y-0.5;
+  }
+  html.light .btn-outline {
+    @apply border-stone-300 text-stone-700 hover:border-gold-500 hover:text-gold-600;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium tracking-wide transition-all duration-300 hover:text-gold-300;
+  }
+  html.light .btn-ghost {
+    @apply text-stone-600 hover:text-gold-600;
+  }
+  .section-title {
+    @apply font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-tight;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+  }
+  html.light .section-title {
+    @apply text-stone-900;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-gold-400 font-medium;
+  }
+  html.light .eyebrow {
+    @apply text-gold-600;
+  }
+  .glass-card {
+    @apply bg-white/[0.03] backdrop-blur-md border border-white/[0.06] rounded-2xl;
+  }
+  html.light .glass-card {
+    @apply bg-ink-900 border border-white/[0.06] shadow-lg;
+  }
+  .link-underline {
+    @apply relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-px after:bg-gold-400 after:transition-all after:duration-300 hover:after:w-full;
+  }
+  html.light .link-underline {
+    @apply after:bg-gold-500;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .perspective {
+    perspective: 1000px;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0e10;
+}
+::-webkit-scrollbar-thumb {
+  background: #43494f;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #67707b;
+}
+html.light ::-webkit-scrollbar-track {
+  background: #f5f5f4;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #d6d3d1;
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #a8a29e;
+}
+
+/* Image fade-in on load */
+img {
+  background-color: #1a1c1f;
+}
+html.light img {
+  background-color: #f5f5f4;
+}
