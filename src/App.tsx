@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from '@/lib/auth';
 import { ThemeProvider } from '@/lib/theme';
 import Navbar from '@/components/Navbar';
@@ -22,7 +22,7 @@ export default function App() {
   return (
     <AuthProvider>
       <ThemeProvider>
-      <BrowserRouter>
+      <HashRouter>
         <ScrollToTop />
         <Routes>
           {/* Admin routes (no public navbar/footer) */}
@@ -55,7 +55,7 @@ export default function App() {
             }
           />
         </Routes>
-      </BrowserRouter>
+      </HashRouter>
       </ThemeProvider>
     </AuthProvider>
   );
